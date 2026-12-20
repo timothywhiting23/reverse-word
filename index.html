@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reverse It — Say It Backwards</title>
+<meta name="description" content="Record a phrase, hear it backwards, copy the gibberish, then flip your copy back. Free party game — no ads, no accounts, nothing leaves your phone.">
+<meta name="theme-color" content="#0b0818">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Reverse It">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header id="topbar">
+  <button id="btn-back" class="iconbtn" aria-label="Back" type="button" hidden>←</button>
+  <div id="brand" aria-hidden="true"><span class="brand-ico">🔄</span> Reverse It</div>
+  <button id="btn-menu" class="iconbtn" aria-label="Menu" type="button">⋯</button>
+</header>
+
+<main id="main">
+  <section id="screen-home" class="screen active">
+    <div class="hero">
+      <div class="kicker kicker-center">Free · No ads · No sign-up</div>
+      <h1>Say it backwards.<br><span class="grad">Laugh forwards.</span></h1>
+      <p class="sub">Record something. Hear it flipped. Copy the gibberish. Flip your copy back — did it become real words?</p>
+    </div>
+    <div class="stack">
+      <button class="btn btn-lime btn-big" data-act="go-solo" type="button">🎙 Just Play<span>one player · any word</span></button>
+      <button class="btn btn-magenta btn-big" data-act="go-setup" type="button">🎉 Game Night<span>2–8 players · one phone</span></button>
+      <button class="btn btn-ghost" data-act="go-howto" type="button">How to play</button>
+    </div>
+    <div id="install-nudge" class="install-nudge" hidden></div>
+    <p class="tiny">Nothing leaves your phone · Works offline</p>
+  </section>
+
+  <section id="screen-solo" class="screen"><div id="solo-body" class="body"></div></section>
+  <section id="screen-setup" class="screen"><div id="setup-body" class="body"></div></section>
+  <section id="screen-round" class="screen"><div id="round-body" class="body"></div></section>
+  <section id="screen-results" class="screen"><div id="results-body" class="body"></div></section>
+
+  <section id="screen-howto" class="screen">
+    <div class="body">
+      <h2 class="screen-title">How to play</h2>
+      <p class="hint">The trick isn’t knowing how a word is spelled — it’s copying the strange sounds you hear.</p>
+      <div class="howsteps">
+        <div class="howstep">
+          <span class="how-num">1</span>
+          <div><b>Someone says a secret phrase.</b> In Game Night, the player holding the phone records it. In Just Play, it’s you.</div>
+        </div>
+        <div class="howstep">
+          <span class="how-num">2</span>
+          <div><b>You hear it backwards.</b> Play it as many times as you like — slow it down if you’re stuck.</div>
+        </div>
+        <div class="howstep">
+          <span class="how-num">3</span>
+          <div><b>You copy the sounds.</b> Hold the button and say the backwards noise as closely as you can. Weird is correct.</div>
+        </div>
+        <div class="howstep">
+          <span class="how-num">4</span>
+          <div><b>The app flips your copy back.</b> If you nailed it, you hear real words in your own voice. Then reveal the original and score the point.</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="kicker">Put it on your phone</div>
+        <p class="micro-left"><b>Android (Chrome):</b> tap <b>⋮</b> → <b>Install app</b> (or <b>Add to Home screen</b>). It shows up with its own icon and works offline.</p>
+        <p class="micro-left"><b>iPhone (Safari):</b> tap <b>Share</b> → <b>Add to Home Screen</b>. (Install only works from Safari.)</p>
+      </div>
+      <div class="panel">
+        <div class="kicker">Good to know</div>
+        <p class="micro-left">Short phrases (1–4 words) flip best. Hold the phone close, say it clearly, and release when you’re done.</p>
+        <p class="micro-left">Everything is processed on your phone. Nothing is uploaded, saved, or tracked — leaving the screen throws the recordings away.</p>
+        <p class="micro-left">Stay on the screen while recording: phones stop the microphone when the screen locks or you switch apps.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="sheet-menu" class="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-label="Menu">
+    <div class="sheet-grip"></div>
+    <button class="btn btn-lime" id="menu-install-btn" data-act="install-prompt" type="button" hidden>📲 Install app</button>
+    <button class="btn btn-ghost" data-act="go-howto" type="button">❓ How to play</button>
+    <div class="about">
+      <p><b>Reverse It</b> is free. No ads, no accounts, no sign-up, no tracking.</p>
+      <p>Recordings are flipped on your phone and never uploaded or saved. Close the screen and they’re gone.</p>
+      <p class="micro">Works offline once installed. Add it to your home screen from your browser menu.</p>
+    </div>
+    <button class="btn btn-ghost" data-act="menu-close" type="button">Close</button>
+  </div>
+</div>
+
+<div id="mic-modal" class="sheet modal" hidden>
+  <div class="sheet-card" role="dialog" aria-label="Microphone help">
+    <h3 id="mic-modal-title">Microphone is blocked</h3>
+    <p id="mic-modal-body"></p>
+    <button class="btn btn-lime btn-big" data-act="mic-modal-close" type="button">Got it</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<audio id="player" playsinline preload="auto"></audio>
+<script type="module" src="/app.mjs"></script>
+</body>
+</html>
